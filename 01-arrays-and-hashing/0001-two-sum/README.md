@@ -3,8 +3,8 @@
 - **LeetCode:** [Problem 1 - Two Sum](https://leetcode.com/problems/two-sum/)
 - **Difficulty:** Easy
 - **Topics:** Array, Hash Table
-- **Approach:** Brute Force
 - **Languages:** C++, Python
+- **Status:** Completed
 
 ## Problem Description
 
@@ -26,27 +26,63 @@ Check every possible pair of elements using two nested loops.
 
 ### C++ Implementation
 
+File: `cpp/brute-force.cpp`
+
+### Python Implementation
+
+File: `python/brute-force.py`
+
+### Complexity Analysis
+
+| Complexity | Value |
+|---|---|
+| Time | O(n²) |
+| Auxiliary Space | O(1) |
+
+---
+
+## Approach 2: Hash Map (Optimized)
+
+### Intuition
+
+Instead of checking every possible pair, use a Hash Map to store previously visited numbers and their indices.
+
+For each number:
+
+1. Calculate its complement: `target - nums[i]`.
+2. Check whether the complement already exists in the Hash Map.
+3. If it exists, return the stored index and the current index.
+4. Otherwise, store the current number and its index.
+
+This eliminates the need for nested loops.
+
+### C++ Implementation
+
 File: `cpp/solution.cpp`
 
-- Uses two nested loops to check every possible pair.
-- Returns `{i, j}` immediately when a matching pair is found.
-- Uses an initializer list to construct the returned vector directly.
+**Key Operations:**
 
-**Complexity Analysis:**
-- Time Complexity: O(n²)
-- Auxiliary Space Complexity: O(1)
+- `unordered_map<int, int>`: Stores numbers and their indices.
+- `find()`: Checks whether a number exists in the map.
+- `seen[nums[i]] = i`: Stores the current number and its index.
 
 ### Python Implementation
 
 File: `python/solution.py`
 
-- Uses two nested loops to check every possible pair.
-- Returns `[i, j]` immediately when a matching pair is found.
-- Uses a list literal to construct the returned result directly.
+**Key Operations:**
 
-**Complexity Analysis:**
-- Time Complexity: O(n²)
-- Auxiliary Space Complexity: O(1)
+- `dict`: Stores numbers and their indices.
+- `in`: Checks whether a key exists in the dictionary.
+- `seen[num] = i`: Stores the current number and its index.
+- `enumerate()`: Iterates through elements while keeping track of their indices.
+
+### Complexity Analysis
+
+| Complexity | Value |
+|---|---|
+| Time | O(n) average |
+| Auxiliary Space | O(n) |
 
 ---
 
@@ -54,23 +90,42 @@ File: `python/solution.py`
 
 ### C++
 
-- Nested loops can be used to explore all possible pairs.
-- Start the inner loop at `i + 1` to avoid comparing an element with itself.
-- Use curly braces `{}` when an `if` statement needs to execute multiple statements.
-- `return {i, j}` constructs and returns a vector directly without declaring an intermediate vector.
+- Nested loops can solve pair-search problems but take O(n²) time.
+- `unordered_map` provides average O(1) lookup and insertion.
+- `find()` can check whether a key exists.
+- A Hash Map can store both a value and its corresponding index.
+- Returning `{i, j}` constructs the result directly without an intermediate vector.
 
 ### Python
 
-- `range()` can be used to iterate through array indices.
-- `range(i + 1, len(nums))` avoids checking previously visited elements and the same element.
-- `return [i, j]` directly constructs and returns a list.
-- Python indentation determines which statements belong to an `if` block.
+- Dictionaries provide average O(1) lookup and insertion.
+- The `in` operator checks whether a key exists.
+- `enumerate()` provides both the index and value.
+- A dictionary can map a number to its original index.
+- Returning `[seen[complement], i]` constructs the result directly.
 
 ---
 
+## Comparison of Approaches
+
+| Metric | Brute Force | Hash Map |
+|---|---|---|
+| Time Complexity | O(n²) | O(n) average |
+| Auxiliary Space | O(1) | O(n) |
+| Data Structure | None | Hash Map |
+| Nested Loops | Yes | No |
+
+## Key Takeaways
+
+- Recognize when nested loops can be replaced with fast lookups.
+- Use Hash Maps when you need to associate values with additional information.
+- Think about the complement when solving pair-sum problems.
+- Understand the trade-off between time and space complexity.
+- Learn the equivalent data structures and operations in C++ and Python.
+
 ## Future Improvements
 
-- Explore a Hash Map approach to achieve O(n) time complexity.
-- Understand how fast lookups eliminate the need for nested loops.
-- Compare `unordered_map` in C++ with `dict` in Python.
-- Compare the performance and syntax of both implementations.
+- Practice more Hash Map problems.
+- Explore variations of the Two Sum problem.
+- Understand when to use a Hash Set instead of a Hash Map.
+- Revisit the problem and implement both approaches without looking at previous solutions.
